@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* FocusFlow design system (from Figma) — dark navy theme */
+@theme {
+  --color-background: #0F0F1A;
+  --color-foreground: #ffffff;
+  --color-card: #1A1A2E;
+  --color-card-foreground: #ffffff;
+  --color-popover: #1A1A2E;
+  --color-primary: #7C3AED;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #2A2A3E;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #2A2A3E;
+  --color-muted-foreground: #9CA3AF;
+  --color-accent: #7C3AED;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-input-background: #1A1A2E;
+  --color-ring: #7C3AED;
+  --radius: 0.75rem;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    /* Subtle premium ambient glow behind the dark canvas */
+    background-image:
+      radial-gradient(60rem 60rem at 85% -10%, rgba(124, 58, 237, 0.14), transparent 60%),
+      radial-gradient(50rem 50rem at -10% 110%, rgba(99, 102, 241, 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface: translucent fill, blur, hairline border, soft depth */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+  /* Glass with a violet border glow for emphasis surfaces */
+  .glass-glow {
+    background-image: linear-gradient(
+      to bottom right,
+      rgba(124, 58, 237, 0.18),
+      rgba(124, 58, 237, 0.04)
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    box-shadow:
+      0 0 0 1px rgba(124, 58, 237, 0.1),
+      0 24px 60px -24px rgba(124, 58, 237, 0.55);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes celebration-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes focus-slide-in {
+  0% {
+    transform: translateY(16px) scale(0.97);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Skeleton shimmer for loading states */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-confetti {
+  animation: confetti-fall linear forwards;
+}
+
+.animate-celebration-pop {
+  animation: celebration-pop 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-focus-in {
+  animation: focus-slide-in 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Respect users who prefer reduced motion: kill non-essential animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .skeleton::after {
+    animation: none;
+  }
+}

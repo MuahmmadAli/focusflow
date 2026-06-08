@@ -1,0 +1,13 @@
+{
+  "name": "focusflow-functions",
+  "description": "Cloud Functions for FocusFlow (server-side Claude proxy)",
+  "type": "module",
+  "engines": {
+    "node": "22"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-functions": "^6.1.0"
+  },
+  "private": true
+}
